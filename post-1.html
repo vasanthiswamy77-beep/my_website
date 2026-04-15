@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started with React Hooks - Blog</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .blog-post {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .blog-post-header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .blog-post-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-post-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .blog-post-content {
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .blog-post-content h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .blog-post-content p {
+            margin-bottom: 1rem;
+        }
+
+        .blog-post-content code {
+            background: var(--bg-light);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            color: var(--text-dark);
+            font-family: 'Courier New', monospace;
+        }
+
+        .blog-post-content pre {
+            background: var(--text-dark);
+            color: #00ff00;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <h1>Portfolio</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html#home" class="nav-link">Home</a></li>
+                <li><a href="../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+                <li><a href="../index.html#experience" class="nav-link">Experience</a></li>
+                <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+                <li><a href="../index.html#blog" class="nav-link">Blog</a></li>
+                <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="../index.html#blog" class="back-link">← Back to Blog</a>
+        
+        <article class="blog-post">
+            <div class="blog-post-header">
+                <h1 class="blog-post-title">Getting Started with React Hooks</h1>
+                <p class="blog-post-meta">Published on April 14, 2026 | 5 min read</p>
+            </div>
+
+            <div class="blog-post-content">
+                <p>React Hooks have revolutionized the way we write React components. If you're still using class components or haven't explored Hooks yet, this guide will help you get started with these powerful features.</p>
+
+                <h2>What are React Hooks?</h2>
+                <p>Hooks are functions that let you "hook into" React state and lifecycle features from function components. They don't work inside classes — they let you use React without classes.</p>
+
+                <h2>The useState Hook</h2>
+                <p>The most commonly used Hook is <code>useState</code>. It lets you add state to functional components. Here's how to use it:</p>
+                <pre>
+import React, { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() => setCount(count + 1)}&gt;
+        Increment
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+                </pre>
+
+                <h2>The useEffect Hook</h2>
+                <p>The <code>useEffect</code> Hook lets you perform side effects in function components. It combines the functionality of componentDidMount, componentDidUpdate, and componentWillUnmount.</p>
+                <pre>
+import React, { useEffect } from 'react';
+
+function Example() {
+  useEffect(() => {
+    // This code runs after every render
+    console.log('Component rendered');
+
+    return () => {
+      // Cleanup function
+      console.log('Cleanup');
+    };
+  }, []); // Empty dependency array = runs once
+
+  return &lt;div&gt;Hello World&lt;/div&gt;;
+}
+                </pre>
+
+                <h2>Best Practices</h2>
+                <p>Here are some best practices when using React Hooks:</p>
+                <ul>
+                    <li>Only call Hooks at the top level of your function</li>
+                    <li>Only call Hooks from React function components or custom Hooks</li>
+                    <li>Use the ESLint plugin to enforce these rules</li>
+                    <li>Keep your Hooks simple and focused on a single concern</li>
+                </ul>
+
+                <h2>Conclusion</h2>
+                <p>React Hooks are a fantastic way to write cleaner, more reusable code. Start with <code>useState</code> and <code>useEffect</code>, then explore other Hooks as you become more comfortable with them.</p>
+
+                <p style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                    <strong>Have questions about React Hooks?</strong> Feel free to reach out to me on <a href="../index.html#contact">the contact page</a>.
+                </p>
+            </div>
+        </article>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Your Name. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
